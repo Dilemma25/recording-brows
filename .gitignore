@@ -1,0 +1,8 @@
+logs/
+supervisord.log
+supervisord.pid
+
+__pycache__
+requirements.txt
+.env
+

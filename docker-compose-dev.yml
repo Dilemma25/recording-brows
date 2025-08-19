@@ -1,0 +1,15 @@
+services:
+
+  recording-service:
+    container_name: recording-service
+    build: 
+      context: ./service
+      target: base
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./service/:/app
+    restart: unless-stopped
+    command: ["supervisord", "-c", "/app/supervisord.conf"]
